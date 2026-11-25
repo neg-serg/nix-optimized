@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # Applies both patch stacks to the sources they are cut against.
+      - name: Patch stacks
+        run: nix flake check -L
+
+      # Proves both derivations evaluate. The full builds (minutes each, and the
+      # functional suites want a real daemon) are host-side; see the README.
+      - name: Evaluate the packages
+        run: nix build --dry-run .#nix-eval-patched .#nix-det-pgo
