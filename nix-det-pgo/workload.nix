@@ -1,5 +1,5 @@
 # Training workload for the PGO/BOLT profile: a trimmed version of
-# original project's workloads/instantiate.nix. It instantiates (evaluates,
+# ~/src/nix-optimized/workloads/instantiate.nix. It instantiates (evaluates,
 # never builds) a set of nixpkgs attributes plus two NixOS release closures,
 # which is the same code path (module system + mkDerivation + flake-free eval)
 # as `nix eval .#nixosConfigurations.trantor...`.
