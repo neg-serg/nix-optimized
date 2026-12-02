@@ -66,6 +66,10 @@ daemon, so the acceptance runs (and the A/B numbers above) are host-side.
 
 ## Host-specific parts
 
+- `scripts/dev/nix-memo-diff.sh` compares `drvPath` and canonical derivation
+  closures with `eval-memo` on and off. It requires an explicit `--corpus FILE`
+  or both `--flake REF` and `--attr PATH`; the checked-in corpus deliberately
+  targets the trantor toplevel and two nixpkgs leaves.
 - `nix-eval-patched/smoke.sh` is the acceptance matrix the package was taken
   with. It talks to the running `nix-daemon` and compares against
   `/etc/nixos`, so it is a host tool, not a portable test.
